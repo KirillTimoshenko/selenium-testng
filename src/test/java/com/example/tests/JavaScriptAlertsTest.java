@@ -60,4 +60,18 @@ public class JavaScriptAlertsTest extends BaseTest {
 
         assertEquals(alertsPage.getResult(), "You clicked: Ok");
     }
+
+    @Test(priority = 4,
+          description = "4. JS Prompt: ввести текст, принять и проверить результат")
+    public void acceptJsPrompt() {
+        String text = "Selenium java";
+
+        JavaScriptAlertsPage alertsPage = new HomePage(driver)
+                .open()
+                .openJavaScriptAlerts();
+
+        alertsPage.acceptPromptWith(text);
+
+        assertEquals(alertsPage.getResult(), "You entered: " + text);
+    }
 }

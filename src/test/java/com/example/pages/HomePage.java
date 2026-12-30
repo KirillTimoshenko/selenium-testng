@@ -7,6 +7,8 @@ public class HomePage extends BasePage {
 
     public static final String URL = "https://the-internet.herokuapp.com/";
 
+
+    private final By heading = By.cssSelector("h1.heading");
     private final By javaScriptAlertsLink = By.linkText("JavaScript Alerts");
 
     public HomePage(WebDriver driver) {
@@ -16,6 +18,10 @@ public class HomePage extends BasePage {
     public HomePage open() {
         driver.get(URL);
         return this;
+    }
+
+    public String getHeading() {
+        return textOf(heading);
     }
 
     public JavaScriptAlertsPage openJavaScriptAlerts() {

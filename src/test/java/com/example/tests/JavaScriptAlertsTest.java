@@ -11,6 +11,7 @@ import com.example.pages.JavaScriptAlertsPage;
 public class JavaScriptAlertsTest extends BaseTest {
 
     private static final String ALERTS_HEADING = "JavaScript Alerts";
+    private static final String HOME_HEADING = "Welcome to the-internet";
 
     // В TestNG порядок: assertEquals(фактическое, ожидаемое, сообщение)
 
@@ -28,5 +29,23 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(alertsPage.getHeading(), ALERTS_HEADING, "Заголовок после обновления");
         assertTrue(alertsPage.getCurrentUrl().endsWith("/javascript_alerts"),
                 "Должны остаться на странице JavaScript Alerts, а URL: " + alertsPage.getCurrentUrl());
+    }
+
+    @Test(priority = 2,
+          description = "2. Вернуться на главную, затем вперёд на JavaScript Alerts")
+    public void backToHomeThenForward() {
+        HomePage homePage = new HomePage(driver).open();
+        JavaScriptAlertsPage alertsPage = homePage.openJavaScriptAlerts();
+        assertEquals(alertsPage.getHeading(), ALERTS_HEADING);
+
+        // Назад -> главная страница
+        driver.navigate().back();
+        assertEquals(homePage.getHeading(), HOME_HEADING, "После «Назад» должна быть главная");
+
+        // Вперёд -> JavaScript Alerts
+        driver.navigate().forward();
+        assertEquals(alertsPage.getHeading(), ALERTS_HEADING,
+                "После «Вперёд» должна быть JavaScript Alerts");
+        assertTrue(alertsPage.getCurrentUrl().endsWith("/javascript_alerts"));
     }
 }

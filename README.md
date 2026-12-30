@@ -26,6 +26,7 @@ mvn test -Dheadless=false
 | # | Тест | Что делает |
 |---|---|---|
 | 1 | `refreshAndVerifyHeading` | открывает JavaScript Alerts, обновляет страницу, проверяет заголовок |
+| 2 | `backToHomeThenForward` | назад на главную, затем вперёд на JavaScript Alerts |
 
 ## Структура
 

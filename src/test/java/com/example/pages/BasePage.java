@@ -2,6 +2,7 @@ package com.example.pages;
 
 import java.time.Duration;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -23,5 +24,10 @@ public abstract class BasePage {
 
     protected String textOf(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+    }
+
+    /** Ждёт появления JS-диалога (alert / confirm / prompt) и возвращает его. */
+    protected Alert waitForAlert() {
+        return wait.until(ExpectedConditions.alertIsPresent());
     }
 }

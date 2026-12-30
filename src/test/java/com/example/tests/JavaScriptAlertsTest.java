@@ -48,4 +48,16 @@ public class JavaScriptAlertsTest extends BaseTest {
                 "После «Вперёд» должна быть JavaScript Alerts");
         assertTrue(alertsPage.getCurrentUrl().endsWith("/javascript_alerts"));
     }
+
+    @Test(priority = 3,
+          description = "3. JS Confirm: принять диалог и проверить результат")
+    public void acceptJsConfirm() {
+        JavaScriptAlertsPage alertsPage = new HomePage(driver)
+                .open()
+                .openJavaScriptAlerts();
+
+        alertsPage.acceptConfirm();
+
+        assertEquals(alertsPage.getResult(), "You clicked: Ok");
+    }
 }

@@ -27,6 +27,7 @@ mvn test -Dheadless=false
 |---|---|---|
 | 1 | `refreshAndVerifyHeading` | открывает JavaScript Alerts, обновляет страницу, проверяет заголовок |
 | 2 | `backToHomeThenForward` | назад на главную, затем вперёд на JavaScript Alerts |
+| 3 | `acceptJsConfirm` | JS Confirm, принять диалог, результат `You clicked: Ok` |
 
 ## Структура
 

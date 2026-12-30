@@ -7,7 +7,6 @@ public class HomePage extends BasePage {
 
     public static final String URL = "https://the-internet.herokuapp.com/";
 
-
     private final By heading = By.cssSelector("h1.heading");
     private final By javaScriptAlertsLink = By.linkText("JavaScript Alerts");
 
